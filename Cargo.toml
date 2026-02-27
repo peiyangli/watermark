@@ -1,0 +1,43 @@
+[package]
+name = "watermark"
+version = "0.1.0"
+edition = "2021"
+description = "Blind watermark library for images"
+license = "MIT"
+repository = "https://github.com/yourname/watermark"
+readme = "README.md"
+
+# 库配置
+[lib]
+name = "watermark"
+crate-type = ["cdylib", "rlib", "staticlib"]
+
+# 二进制程序配置（CLI工具）
+[[bin]]
+name = "watermark-cli"
+path = "src/main.rs"
+
+[dependencies]
+image = "0.24"
+imageproc = "0.23"
+nalgebra = "0.32"
+ndarray = "0.15"
+rustfft = "6.1"
+rand = "0.8"
+rand_chacha = "0.3"
+anyhow = "1.0"
+clap = { version = "4.0", features = ["derive"] }
+
+# JNI绑定依赖（可选）
+jni = { version = "0.21", optional = true }
+
+[features]
+default = []
+jni = ["dep:jni"]
+
+# 用于构建不同目标平台的配置
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+# iOS特定依赖

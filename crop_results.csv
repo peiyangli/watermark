@@ -1,0 +1,9 @@
+crop_ratio,crop_position,crop_shape,success,success_with_recovery,similarity,similarity_with_recovery,x1,y1,x2,y2
+0.900,Center,Square,false,true,0.000000,1.000000,296,34,903,641
+0.800,Center,Square,false,true,0.000000,1.000000,330,67,870,607
+0.700,Center,Square,false,true,0.000000,1.000000,364,101,836,573
+0.600,Center,Square,false,true,0.000000,1.000000,397,135,802,540
+0.500,Center,Square,false,true,0.000000,1.000000,431,169,768,506
+0.400,Center,Square,false,true,0.000000,1.000000,465,202,735,472
+0.300,Center,Square,false,true,0.000000,1.000000,499,236,701,438
+0.200,Center,Square,false,true,0.000000,1.000000,532,270,667,405

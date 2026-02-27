@@ -1,0 +1,57 @@
+# cbindgen配置文件
+
+language = "C"
+
+# 头文件设置
+header = """
+/* 盲水印库 C 接口
+ * 版本: 0.1.0
+ * 许可证: MIT
+ */
+
+#ifndef WATERMARK_H
+#define WATERMARK_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <stdint.h>
+#include <stdbool.h>
+"""
+
+trailer = """
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* WATERMARK_H */
+"""
+
+# 包含的文件
+include_guard = "WATERMARK_H"
+autogen_warning = "/* 此文件自动生成，请勿手动修改 */"
+
+# 导出设置
+[export]
+include = ["BWM.*"]
+exclude = []
+prefix = ""
+
+# 结构体设置
+[struct]
+rename_fields = "ScreamingSnakeCase"
+
+# 枚举设置
+[enum]
+rename_variants = "ScreamingSnakeCase"
+prefix_with_name = true
+
+# 函数设置
+[fn]
+rename_args = "snake_case"
+must_use = "WARN_UNUSED_RESULT"
+
+# 宏定义
+[defines]
+"feature = jni" = "BWM_JNI_SUPPORT"
